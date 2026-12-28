@@ -24,7 +24,7 @@ class CatDogConvNet(nn.Module):
 
         self.head = nn.Sequential(
             nn.AdaptiveAvgPool2d(2),# 256x2x2
-            nn.Sequential(nn.Flatten(), nn.Dropout(0.5)),
+            nn.Sequential(nn.Flatten(), nn.Dropout(0.3)),
             # nn.Flatten(),
             # nn.Dropout(0.5),
             nn.Linear(1024, 64),

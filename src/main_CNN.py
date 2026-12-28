@@ -14,7 +14,7 @@ if __name__ == "__main__":
     torch.backends.cudnn.benchmark = True
 
     train_dl, val_dl, test_dl = get_loaders(
-        data_frac=1.0, batch_size=64, val_frac=0.15,
+        data_frac=1.0, batch_size=128, val_frac=0.15,
         num_workers=12, pin_memory=True, persistent_workers=True,
         skip_transformations=True # normalnie transformacje robią się na CPU i GPU czeka
     )
@@ -30,8 +30,8 @@ if __name__ == "__main__":
 
 # %%
 if __name__ == "__main__":
-    history = train_model(model, f"conv_net_Optimized_Training",
+    history = train_model(model, f"conv_net_Optimized_Training2",
                           train_dl, val_dl, criterion, device,
-                          epochs=150, lr=6e-4, resume=False)
+                          epochs=1000, lr=3e-4, resume=False)
     plot_history(history, f"conv_net")
 # %%

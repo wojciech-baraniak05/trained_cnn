@@ -8,7 +8,7 @@ from pathlib import Path
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 DATA_PATH = Path(__file__).resolve().parent.parent / "data" 
-CKPT_PATH = DATA_PATH / "models" / "best.pt"
+CKPT_PATH = DATA_PATH / "models" / "best_conv_net_Optimized_Training.pt"
 DEMO_IMGS = DATA_PATH / "demo"
 IMG_SIZE = 224
 CLASSES = ["kot", "pies"]
