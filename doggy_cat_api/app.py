@@ -5,6 +5,7 @@ from pathlib import Path
 import numpy as np
 import onnxruntime as ort
 from fastapi import FastAPI, HTTPException, UploadFile
+from fastapi.middleware.cors import CORSMiddleware
 from PIL import Image, ImageOps
 from pydantic import BaseModel
 
@@ -78,7 +79,12 @@ def preprocess(data: bytes) -> np.ndarray:
 sessions = {name: load_model(MODEL_DIR / f"{name}.onnx") for name in ModelName}
 
 app = FastAPI(title="Doggy Cat API")
-
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["https://wojciech-baraniak05.github.io", "http://localhost:8000"],  # origin only: no /repo path
+    allow_methods=["GET", "POST"],
+    allow_headers=["*"],
+)
 
 @app.get("/health")
 def health():
