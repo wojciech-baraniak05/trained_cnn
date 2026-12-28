@@ -81,7 +81,7 @@ sessions = {name: load_model(MODEL_DIR / f"{name}.onnx") for name in ModelName}
 app = FastAPI(title="Doggy Cat API")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["https://wojciech-baraniak05.github.io", "http://localhost:8000"],  # origin only: no /repo path
+    allow_origins=["https://wojciech-baraniak05.github.io"],
     allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )
